@@ -1,4 +1,4 @@
-package com.renzo.budgeting.infrastructure.persintence.entity;
+package com.renzo.budgeting.infrastructure.persistence.entity;
 
 import com.renzo.budgeting.domain.Category;
 import com.renzo.budgeting.domain.Transaction;

@@ -1,9 +1,9 @@
-package com.renzo.budgeting.infrastructure.persintence.repository;
+package com.renzo.budgeting.infrastructure.persistence.repository;
 
 import com.renzo.budgeting.domain.Category;
 import com.renzo.budgeting.domain.Transaction;
 import com.renzo.budgeting.domain.TransactionRepository;
-import com.renzo.budgeting.infrastructure.persintence.entity.TransactionEntity;
+import com.renzo.budgeting.infrastructure.persistence.entity.TransactionEntity;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
