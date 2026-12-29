@@ -1,0 +1,37 @@
+package com.renzo.budgeting;
+
+import org.springframework.ai.audio.tts.TextToSpeechModel;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+@RestController
+@RequestMapping("/api")
+public class TextToSpeechController {
+
+    private final TextToSpeechModel textToSpeechModel;
+
+    public TextToSpeechController(TextToSpeechModel textToSpeechModel){
+        this.textToSpeechModel = textToSpeechModel;
+    }
+
+    @PostMapping(value = "/sinthesize", produces = "audio/wav")
+    public ResponseEntity<Resource> sinthesize(@RequestBody SinthesizeRequest request){
+        byte[] audio = textToSpeechModel.call(request.text());
+       var resourse = new ByteArrayResource(audio);
+
+       return ResponseEntity.ok()
+               .header(HttpHeaders.CONTENT_DISPOSITION,
+                       ContentDisposition.attachment().filename("audio.wav").build().toString())
+               .body(resourse);
+
+    }
+
+    record SinthesizeRequest(String text){
+
+    }
+}
