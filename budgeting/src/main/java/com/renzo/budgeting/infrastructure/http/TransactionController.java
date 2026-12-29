@@ -1,5 +1,6 @@
 package com.renzo.budgeting.infrastructure.http;
 
+import com.renzo.budgeting.application.GetSpendingSummaryUseCase;
 import com.renzo.budgeting.application.ListTransactionsByCategoryUseCase;
 import com.renzo.budgeting.application.PersistTransactionUseCase;
 import com.renzo.budgeting.domain.Category;
@@ -24,6 +25,7 @@ import java.util.List;
 public class TransactionController {
     private final PersistTransactionUseCase persistTransactionUseCase;
     private final ListTransactionsByCategoryUseCase listTransactionsByCategoryUseCase;
+    private  final GetSpendingSummaryUseCase getSpendingSummaryUseCase;
 
     private final TranscriptionModel transcriptionModel;
     private final ChatClient chatClient;
@@ -33,16 +35,18 @@ public class TransactionController {
 
     public TransactionController(PersistTransactionUseCase persistTransactionUseCase,
                                  ListTransactionsByCategoryUseCase listTransactionsByCategoryUseCase,
+                                 GetSpendingSummaryUseCase getSpendingSummaryUseCase,
                                  TranscriptionModel transcriptionModel,
                                  @Value("classpath:/prompts/system.message.st") Resource systemPrompt,
                                  ChatClient.Builder chatClientBuilder,
                                  TextToSpeechModel textToSpeechModel) throws IOException {
         this.persistTransactionUseCase = persistTransactionUseCase;
         this.listTransactionsByCategoryUseCase = listTransactionsByCategoryUseCase;
+        this.getSpendingSummaryUseCase = getSpendingSummaryUseCase;
         this.transcriptionModel = transcriptionModel;
         this.chatClient = chatClientBuilder
                 .defaultSystem(systemPrompt.getContentAsString(Charset.defaultCharset()))
-                .defaultTools(persistTransactionUseCase, listTransactionsByCategoryUseCase)
+                .defaultTools(persistTransactionUseCase, listTransactionsByCategoryUseCase, getSpendingSummaryUseCase)
                 .build();
         this.textToSpeechModel = textToSpeechModel;
     }

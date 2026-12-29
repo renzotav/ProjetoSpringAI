@@ -6,6 +6,7 @@ import com.renzo.budgeting.domain.TransactionRepository;
 import com.renzo.budgeting.infrastructure.persistence.entity.TransactionEntity;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
@@ -28,5 +29,10 @@ public class JpaTransactionRepository implements TransactionRepository{
                 .stream()
                 .map(TransactionEntity::toDomain)
                 .toList();
+    }
+
+    @Override
+    public long sumAmountByCategoryAndPeriod(Category category, LocalDateTime start, LocalDateTime end) {
+        return transactionEntityRepository.sumAmountByCategoryAndPeriod(category, start, end);
     }
 }
